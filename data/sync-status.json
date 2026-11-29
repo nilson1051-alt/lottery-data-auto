@@ -1,14 +1,14 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-11-28T04:01:58.349575+00:00",
+  "checked_at_utc": "2026-11-29T03:07:39.106616+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
-      "count": 6031,
+      "count": 6032,
       "added": 1,
-      "overlap_verified": 49,
+      "overlap_verified": 50,
       "months": [
         "2026-10",
         "2026-11"
@@ -25,23 +25,23 @@
         ]
       },
       "last": {
-        "period": "115000287",
-        "date": "2026-11-27",
+        "period": "115000288",
+        "date": "2026-11-28",
         "numbers": [
-          8,
-          21,
+          4,
+          12,
+          17,
           28,
-          35,
-          39
+          34
         ]
       },
-      "sha256": "abeb2f3995fb10b49fa010cad9d85dba95c8b83627fa21c689fd085e3dc5f83c",
-      "expected_latest_minimum": "2026-11-27"
+      "sha256": "8812b1f5b2dcf343a7a9089b989423b117f1ddfc1143a495bec4d3460bf16939",
+      "expected_latest_minimum": "2026-11-28"
     },
     "lotto649": {
       "count": 2191,
-      "added": 1,
-      "overlap_verified": 16,
+      "added": 0,
+      "overlap_verified": 17,
       "months": [
         "2026-10",
         "2026-11"
