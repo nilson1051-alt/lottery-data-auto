@@ -1,17 +1,17 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-11-30T03:35:38.066418+00:00",
+  "checked_at_utc": "2026-12-01T11:00:28.011716+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
-      "count": 6032,
-      "added": 0,
-      "overlap_verified": 51,
+      "count": 6033,
+      "added": 1,
+      "overlap_verified": 24,
       "months": [
-        "2026-10",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
       "first": {
         "period": "096000001",
@@ -25,26 +25,26 @@
         ]
       },
       "last": {
-        "period": "115000288",
-        "date": "2026-11-28",
+        "period": "115000289",
+        "date": "2026-11-30",
         "numbers": [
-          4,
-          12,
-          17,
-          28,
-          34
+          15,
+          29,
+          31,
+          32,
+          36
         ]
       },
-      "sha256": "8812b1f5b2dcf343a7a9089b989423b117f1ddfc1143a495bec4d3460bf16939",
-      "expected_latest_minimum": "2026-11-28"
+      "sha256": "3f09c32255b3b35ff77ea3b9dee5001f53afae255d902a9362c764990abbd197",
+      "expected_latest_minimum": "2026-11-30"
     },
     "lotto649": {
       "count": 2191,
       "added": 0,
-      "overlap_verified": 17,
+      "overlap_verified": 8,
       "months": [
-        "2026-10",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
       "first": {
         "period": "096000001",
@@ -76,12 +76,12 @@
       "expected_latest_minimum": "2026-11-27"
     },
     "superlotto638": {
-      "count": 1967,
-      "added": 0,
-      "overlap_verified": 17,
+      "count": 1968,
+      "added": 1,
+      "overlap_verified": 8,
       "months": [
-        "2026-10",
-        "2026-11"
+        "2026-11",
+        "2026-12"
       ],
       "first": {
         "period": "097000001",
@@ -97,20 +97,20 @@
         "second_zone": 2
       },
       "last": {
-        "period": "115000095",
-        "date": "2026-11-26",
+        "period": "115000096",
+        "date": "2026-11-30",
         "first_zone": [
-          1,
-          14,
-          18,
-          21,
-          31,
-          35
+          3,
+          23,
+          26,
+          28,
+          36,
+          37
         ],
         "second_zone": 1
       },
-      "sha256": "5ad5140f130457c7e3947f3a3f75182e93c63196f95f59e3d6a2d1f4a3a32353",
-      "expected_latest_minimum": "2026-11-26"
+      "sha256": "f35560c7520d63791df3fbaccc1d398cdaf27436b54891d7835595349c429ee4",
+      "expected_latest_minimum": "2026-11-30"
     }
   }
 }
