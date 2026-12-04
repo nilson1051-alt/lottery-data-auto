@@ -1,6 +1,6 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-03T21:39:17.762661+00:00",
+  "checked_at_utc": "2026-12-04T11:08:02.322084+00:00",
   "status": "failure",
   "failures": [
     "daily539: fetch official API: HTTP Error 403: Forbidden"
