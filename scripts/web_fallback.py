@@ -30,8 +30,8 @@ def parse_tables(game,html):
     n=5 if game=="daily539" else 6
     for cells in p.rows:
         if len(cells)<3: continue
-        period=re.fullmatch(r"(?:第\s*)?(\d{9})(?:\s*期)?",cells[0])
-        day=re.match(r"^(\d{4}-\d{2}-\d{2})(?:\s|$)",cells[1])
+        period=re.fullmatch(r"(?:第\s*)?(\d{9})(?:\s*期)?(?:\s*最新)?",cells[0])
+        day=re.match(r"^(\d{4}-\d{2}-\d{2})(?:\s|[（(]|$)",cells[1])
         if not period or not day: continue
         need=n+(game!="daily539")
         nums=[]
@@ -99,3 +99,21 @@ def load(game,url):
     html=fetch_html(url)
     try: return parse_tables(game,html)
     except ValueError: return parse_tables(game,fetch_html(url,browser=True))
+
+SOURCE_A={"daily539":"daily539","lotto649":"lotto649","superlotto638":"super638"}
+SOURCE_B={"daily539":"539","lotto649":"big","superlotto638":"super"}
+
+def recover(game,old,today,due):
+    urls=[f"https://lotto.novice.tw/game/{SOURCE_A[game]}?y={today.year}",
+          f"https://top-lottery.com/history/{SOURCE_B[game]}"]
+    first,second=(load(game,u) for u in urls)
+    rows=consensus(game,first,second,old,today)
+    merged=sorted([*old.values(),*rows],key=lambda r:r["period"])
+    if date.fromisoformat(merged[-1]["date"])<due:
+        raise ValueError("web sources stale")
+    for a,b in zip(merged,merged[1:]):
+        p,q=a["period"],b["period"]
+        if not (int(q)==int(p)+1 if p[:3]==q[:3] else int(q[:3])==int(p[:3])+1 and int(q[3:])==1):
+            raise ValueError("web recovery gap")
+        if a["date"]>=b["date"]: raise ValueError("nonchronological recovery")
+    return merged,len(rows),len(set(first)&set(second)&set(old)),urls
