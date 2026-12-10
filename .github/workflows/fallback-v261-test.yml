@@ -35,7 +35,8 @@ jobs:
           PYTHONPATH=scripts python - <<'PY'
           from web_fallback import load
           for g in ("daily539","lotto649","superlotto638"):
-              u=f"https://lotto.novice.tw/game/{g}?y=2026"
+              slug="super638" if g=="superlotto638" else g
+              u=f"https://lotto.novice.tw/game/{slug}?y=2026"
               try:
                   r=load(g,u)
                   print(g,len(r),max(r))
