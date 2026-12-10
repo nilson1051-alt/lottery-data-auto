@@ -1,4 +1,4 @@
-name: Sync Taiwan Lottery Data v2.6
+name: Sync Taiwan Lottery Data v2.6.1
 on:
   schedule:
     - cron: "30 22 * * *" # Taiwan 06:30
@@ -9,6 +9,8 @@ on:
       - '.github/workflows/sync-lottery.yml'
       - 'scripts/sync_lottery.py'
       - 'scripts/test_sync_lottery.py'
+      - 'scripts/web_fallback.py'
+      - 'scripts/test_web_fallback.py'
       - 'scripts/calculate_stats.py'
       - 'scripts/test_calculate_stats.py'
 permissions:
@@ -28,6 +30,10 @@ jobs:
           python-version: '3.12'
       - name: Run safety regression tests
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Install optional browser fallback
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
       - name: Fetch and validate incremental official data
         id: sync
         run: python scripts/sync_lottery.py
@@ -49,6 +55,6 @@ jobs:
             git add data/sync-status.json
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "data: incremental sync v2.6 ($SYNC_OUTCOME)"
+            git commit -m "data: incremental sync v2.6.1 ($SYNC_OUTCOME)"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
