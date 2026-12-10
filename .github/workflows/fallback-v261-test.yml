@@ -1,0 +1,44 @@
+name: v2.6.1 fallback acceptance
+on:
+  push:
+    branches: [upgrade-v2.6.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test browser rendering locally
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from web_fallback import parse_tables
+          with sync_playwright() as pw:
+              b=pw.chromium.launch()
+              p=b.new_page()
+              p.set_content('<table><tr><td>115000001</td><td>2026-01-01</td><td>01 02 03 04 05</td></tr></table>')
+              assert parse_tables("daily539",p.content())["115000001"]["numbers"]==[1,2,3,4,5]
+              b.close()
+          PY
+      - name: Probe public historical page without writing data
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          from web_fallback import load
+          for g in ("daily539","lotto649","superlotto638"):
+              u=f"https://lotto.novice.tw/game/{g}?y=2026"
+              try:
+                  r=load(g,u)
+                  print(g,len(r),max(r))
+              except Exception as e:
+                  print(g,"UNVERIFIED",type(e).__name__,str(e))
+          PY
