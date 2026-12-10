@@ -136,22 +136,38 @@ def main():
             last=max(date.fromisoformat(x["date"]) for x in old.values())
             months=query_months(last,now.date(),minimum)
             stage=f"{game}: fetch official API"
-            fresh=[]
-            for month in months:
-                content=api(endpoint,month)
-                rows=content.get(key)
-                if not isinstance(rows,list): raise ValueError(f"missing API list {game} {month}")
-                fresh.extend(normalize(game,r,month,now.date()) for r in rows)
-                time.sleep(.15)
-            stage=f"{game}: merge and verify"
-            result,added,overlap=merge(game,old,fresh,months)
+            sources=[]
+            verification="official API"
+            due=expected_date(game,now)
+            try:
+                fresh=[]
+                if os.getenv("TEST_FORCE_WEB_FALLBACK")=="1":
+                    if os.getenv("GITHUB_REF_NAME")!="upgrade-v2.6.1":
+                        raise RuntimeError("test override restricted to development branch")
+                    raise OSError("test-only simulated API outage")
+                for month in months:
+                    content=api(endpoint,month)
+                    rows=content.get(key)
+                    if not isinstance(rows,list): raise ValueError(f"missing API list {game} {month}")
+                    fresh.extend(normalize(game,r,month,now.date()) for r in rows)
+                    time.sleep(.15)
+                result,added,overlap=merge(game,old,fresh,months)
+                if date.fromisoformat(result[-1]["date"])<due:
+                    raise OSError("official API snapshot stale")
+                sources=[f"{BASE}/{endpoint}?period&month={m}&pageSize=31" for m in months]
+            except (OSError, TimeoutError) as exc:
+                stage=f"{game}: dual public HTML recovery"
+                print(f"{game}: API unavailable: {exc}",flush=True)
+                from web_fallback import recover
+                result,added,overlap,sources=recover(game,old,now.date(),due)
+                verification="dual public HTML"
             validate_sequence(game,result,now.date())
             latest=date.fromisoformat(result[-1]["date"])
             due=expected_date(game,now)
             if latest<due: raise ValueError(f"possible missing latest draw {game}: {latest}, expected at least {due}")
             data=encode(result)
             pending[path]=data
-            reports[game]={"count":len(result),"added":added,"overlap_verified":overlap,"months":months,"first":result[0],"last":result[-1],"sha256":digest(data),"expected_latest_minimum":due.isoformat()}
+            reports[game]={"count":len(result),"added":added,"overlap_verified":overlap,"months":months,"first":result[0],"last":result[-1],"sha256":digest(data),"expected_latest_minimum":due.isoformat(),"sources":sources,"verification":verification}
             print(f"{game}: added={added} total={len(result)} overlap={overlap} months={months}",flush=True)
         stage="publish validated files"
         for path,data in pending.items():
