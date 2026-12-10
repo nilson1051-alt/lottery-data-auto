@@ -43,42 +43,23 @@ jobs:
               except Exception as e:
                   print(g,"UNVERIFIED",type(e).__name__,str(e))
           PY
-      - name: Strict live dual-source recovery and statistics in disposable workspace
+      - name: Integrated sync with forced API outage (test branch only)
+        env:
+          TEST_FORCE_WEB_FALLBACK: '1'
         run: |
-          PYTHONPATH=scripts python - <<'PY'
-          from web_fallback import recover
-          from sync_lottery import index_rows, validate_sequence, expected_date, encode, digest, TZ
-          from datetime import datetime
-          from pathlib import Path
-          import json
-          now=datetime.now(TZ)
-          root=Path("data")
-          previous=json.loads((root/"sync-status.json").read_text())
-          prior=previous if previous["status"]=="success" else previous["last_success"]
-          pending={}; reports={}
-          for game in ("daily539","lotto649","superlotto638"):
-              path=root/f"{game}.json"
-              raw=path.read_bytes()
-              assert digest(raw)==prior["games"][game]["sha256"]
-              old=index_rows(game,json.loads(raw))
-              due=expected_date(game,now)
-              rows,added,overlap,urls=recover(game,old,now.date(),due)
-              validate_sequence(game,rows,now.date())
-              data=encode(rows)
-              pending[path]=data
-              reports[game]={"count":len(rows),"added":added,"overlap_verified":overlap,"months":[],"first":rows[0],"last":rows[-1],"sha256":digest(data),"expected_latest_minimum":due.isoformat(),"sources":urls,"verification":"dual public HTML"}
-              print(game,"added",added,"count",len(rows),"last",rows[-1]["period"],"overlap",overlap)
-          for path,data in pending.items(): path.write_bytes(data)
-          (root/"sync-status.json").write_bytes(encode({"schema_version":"2.6","checked_at_utc":now.isoformat(),"status":"success","failures":[],"games":reports}))
-          PY
+          python scripts/sync_lottery.py
           python scripts/calculate_stats.py
           python - <<'PY'
           import json,hashlib
           from pathlib import Path
+          s=json.loads(Path("data/sync-status.json").read_text())
           m=json.loads(Path("stats/manifest.json").read_text())
-          assert m["status"]=="success"
+          assert s["status"]==m["status"]=="success"
+          assert s["checked_at_utc"]==m["sync_checked_at_utc"]
           for g,v in m["games"].items():
+              assert s["games"][g]["verification"]=="dual public HTML"
               assert hashlib.sha256(Path(f"data/{g}.json").read_bytes()).hexdigest()==v["source_sha256"]
               assert hashlib.sha256(Path(v["path"]).read_bytes()).hexdigest()==v["stats_sha256"]
-          print("All six hashes verified; no repository writes")
+              print(g,s["games"][g]["added"],v["count"],v["last"])
+          print("Integrated fallback and six hashes verified; no repository writes")
           PY
