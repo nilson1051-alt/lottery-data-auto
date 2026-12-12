@@ -1,12 +1,12 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-11T11:39:29.790937+00:00",
+  "checked_at_utc": "2026-12-12T11:54:37.973142+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
-      "count": 6042,
+      "count": 6043,
       "added": 1,
       "overlap_verified": 14,
       "months": [
@@ -25,18 +25,18 @@
         ]
       },
       "last": {
-        "period": "115000298",
-        "date": "2026-12-10",
+        "period": "115000299",
+        "date": "2026-12-11",
         "numbers": [
-          2,
-          14,
-          30,
-          32,
-          39
+          28,
+          29,
+          31,
+          36,
+          37
         ]
       },
-      "sha256": "cfecd5582d7497ce336f13d52140a11278a5889437afe1e86872a4c6234117be",
-      "expected_latest_minimum": "2026-12-10",
+      "sha256": "afb2649e5c95609d14e27f81c394207caa4717fc72d80619c5c552fc8cc2df34",
+      "expected_latest_minimum": "2026-12-11",
       "sources": [
         "https://lotto.novice.tw/game/daily539?y=2026",
         "https://top-lottery.com/history/539"
@@ -44,9 +44,9 @@
       "verification": "dual public HTML"
     },
     "lotto649": {
-      "count": 2194,
-      "added": 0,
-      "overlap_verified": 15,
+      "count": 2195,
+      "added": 1,
+      "overlap_verified": 14,
       "months": [
         "2026-11",
         "2026-12"
@@ -65,20 +65,20 @@
         "special": 19
       },
       "last": {
-        "period": "115000112",
-        "date": "2026-12-08",
+        "period": "115000113",
+        "date": "2026-12-11",
         "numbers": [
-          7,
-          12,
-          13,
-          40,
-          44,
-          45
+          8,
+          21,
+          25,
+          39,
+          48,
+          49
         ],
-        "special": 33
+        "special": 38
       },
-      "sha256": "61aa1b8c3a2df92dcc16486b5b237bf65704d004381a1fad61fc2fd7cb085a62",
-      "expected_latest_minimum": "2026-12-08",
+      "sha256": "ae4af594d412b262609d895b719db20d2983488f3d037be459dae4fda57b7ca2",
+      "expected_latest_minimum": "2026-12-11",
       "sources": [
         "https://lotto.novice.tw/game/lotto649?y=2026",
         "https://top-lottery.com/history/big"
@@ -87,8 +87,8 @@
     },
     "superlotto638": {
       "count": 1971,
-      "added": 1,
-      "overlap_verified": 14,
+      "added": 0,
+      "overlap_verified": 15,
       "months": [
         "2026-11",
         "2026-12"
