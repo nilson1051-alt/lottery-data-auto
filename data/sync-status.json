@@ -1,14 +1,14 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-16T09:55:24.328207+00:00",
+  "checked_at_utc": "2026-12-17T02:37:10.068247+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
-      "count": 6046,
-      "added": 0,
-      "overlap_verified": 15,
+      "count": 6047,
+      "added": 1,
+      "overlap_verified": 14,
       "months": [
         "2026-11",
         "2026-12"
@@ -25,18 +25,18 @@
         ]
       },
       "last": {
-        "period": "115000302",
-        "date": "2026-12-15",
+        "period": "115000303",
+        "date": "2026-12-16",
         "numbers": [
-          4,
-          9,
-          11,
-          14,
-          29
+          27,
+          30,
+          34,
+          38,
+          39
         ]
       },
-      "sha256": "e6dcb8eeac36e4a43dd296d354a0f9abfd54404356b854e7cf8f2b777e485cad",
-      "expected_latest_minimum": "2026-12-15",
+      "sha256": "771e4fad38414c6e0c879d65995ed98e20c91bba5b0568e240e46bda961f239e",
+      "expected_latest_minimum": "2026-12-16",
       "sources": [
         "https://lotto.novice.tw/game/daily539?y=2026",
         "https://top-lottery.com/history/539"
