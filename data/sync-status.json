@@ -1,12 +1,12 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-17T02:37:10.068247+00:00",
+  "checked_at_utc": "2026-12-18T01:36:51.371678+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
-      "count": 6047,
+      "count": 6048,
       "added": 1,
       "overlap_verified": 14,
       "months": [
@@ -25,18 +25,18 @@
         ]
       },
       "last": {
-        "period": "115000303",
-        "date": "2026-12-16",
+        "period": "115000304",
+        "date": "2026-12-17",
         "numbers": [
-          27,
-          30,
-          34,
-          38,
-          39
+          6,
+          8,
+          17,
+          29,
+          33
         ]
       },
-      "sha256": "771e4fad38414c6e0c879d65995ed98e20c91bba5b0568e240e46bda961f239e",
-      "expected_latest_minimum": "2026-12-16",
+      "sha256": "bd3b624ce148cabe81e3201b4a63ae437ecd2b06d2c745ef44d2b7fc59290c31",
+      "expected_latest_minimum": "2026-12-17",
       "sources": [
         "https://lotto.novice.tw/game/daily539?y=2026",
         "https://top-lottery.com/history/539"
@@ -86,9 +86,9 @@
       "verification": "dual public HTML"
     },
     "superlotto638": {
-      "count": 1972,
-      "added": 0,
-      "overlap_verified": 15,
+      "count": 1973,
+      "added": 1,
+      "overlap_verified": 14,
       "months": [
         "2026-11",
         "2026-12"
@@ -107,20 +107,20 @@
         "second_zone": 2
       },
       "last": {
-        "period": "115000100",
-        "date": "2026-12-14",
+        "period": "115000101",
+        "date": "2026-12-17",
         "first_zone": [
-          9,
-          12,
-          24,
-          28,
-          30,
-          38
+          2,
+          5,
+          8,
+          14,
+          22,
+          29
         ],
-        "second_zone": 2
+        "second_zone": 1
       },
-      "sha256": "c2b22f5c85bdf03fb21f2834ec5a2d695f1153973d72e40dfd6889edf2b5f506",
-      "expected_latest_minimum": "2026-12-14",
+      "sha256": "a83f7c27ebbf549fe726094d8757987015a9c0454beb69e52178b9ba1906b19c",
+      "expected_latest_minimum": "2026-12-17",
       "sources": [
         "https://lotto.novice.tw/game/super638?y=2026",
         "https://top-lottery.com/history/super"
