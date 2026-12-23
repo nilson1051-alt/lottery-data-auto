@@ -1,43 +1,43 @@
 {
   "schema_version": "2.6",
   "status": "success",
-  "calculated_at_utc": "2026-12-22T03:25:00.838690+00:00",
-  "sync_checked_at_utc": "2026-12-22T03:25:00.776007+00:00",
+  "calculated_at_utc": "2026-12-23T02:40:41.886436+00:00",
+  "sync_checked_at_utc": "2026-12-23T02:40:41.831582+00:00",
   "games": {
     "daily539": {
-      "count": 6051,
+      "count": 6052,
       "last": {
-        "period": "115000307",
-        "date": "2026-12-21",
+        "period": "115000308",
+        "date": "2026-12-22",
         "numbers": [
-          19,
-          20,
-          23,
-          24,
-          26
+          6,
+          7,
+          22,
+          36,
+          38
         ]
       },
-      "source_sha256": "3d2a1bcc792675d7093c1a9c4c17835089dc7b76c801eb8b4f4ef7ae802b1744",
-      "stats_sha256": "68ad33d4ab6e0ee790e80e2244e274c99586b9c740428cfaedf9e76c6aaf69d8",
+      "source_sha256": "1cdcf11cf842fd962b808866aa26c7cb4510945e3b2932a26ffb17a20d3effdb",
+      "stats_sha256": "efa720502c81ff57f14d370f3e45d7f23133a9200159aeab4e40a0fb4c7643c2",
       "path": "stats/daily539-stats.json"
     },
     "lotto649": {
-      "count": 2197,
+      "count": 2198,
       "last": {
-        "period": "115000115",
-        "date": "2026-12-18",
+        "period": "115000116",
+        "date": "2026-12-22",
         "numbers": [
-          4,
-          8,
-          26,
-          40,
-          48,
-          49
+          6,
+          10,
+          17,
+          28,
+          30,
+          33
         ],
-        "special": 1
+        "special": 35
       },
-      "source_sha256": "45988debfcfb039a75ccbfcce89ed597c11521f978cb318306814b79f3f67dbe",
-      "stats_sha256": "621e31de2e7f51297f32494696b92df6afc65329f048aa8bfb5c721c9fc2446f",
+      "source_sha256": "cf0eaa825d6f96ee97a2fdb9495992622b371fc33cc2b3f33dcd98068b9bf8bd",
+      "stats_sha256": "e1bdad1052c7fff90a49554388a334c81a521d23a085bdcb2f57768c30447759",
       "path": "stats/lotto649-stats.json"
     },
     "superlotto638": {
