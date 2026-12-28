@@ -1,14 +1,14 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-27T01:45:16.106342+00:00",
+  "checked_at_utc": "2026-12-28T02:16:36.627730+00:00",
   "status": "success",
   "months_requested": 2,
   "failures": [],
   "games": {
     "daily539": {
       "count": 6056,
-      "added": 1,
-      "overlap_verified": 14,
+      "added": 0,
+      "overlap_verified": 15,
       "months": [
         "2026-11",
         "2026-12"

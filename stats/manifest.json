@@ -1,8 +1,8 @@
 {
   "schema_version": "2.6",
   "status": "success",
-  "calculated_at_utc": "2026-12-27T01:45:16.176609+00:00",
-  "sync_checked_at_utc": "2026-12-27T01:45:16.106342+00:00",
+  "calculated_at_utc": "2026-12-28T02:16:36.690339+00:00",
+  "sync_checked_at_utc": "2026-12-28T02:16:36.627730+00:00",
   "games": {
     "daily539": {
       "count": 6056,
