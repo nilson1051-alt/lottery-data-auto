@@ -1,43 +1,43 @@
 {
   "schema_version": "2.6",
   "status": "success",
-  "calculated_at_utc": "2026-12-29T04:18:21.495955+00:00",
-  "sync_checked_at_utc": "2026-12-29T04:18:21.437140+00:00",
+  "calculated_at_utc": "2026-12-30T02:52:16.429412+00:00",
+  "sync_checked_at_utc": "2026-12-30T02:52:16.347466+00:00",
   "games": {
     "daily539": {
-      "count": 6057,
+      "count": 6058,
       "last": {
-        "period": "115000313",
-        "date": "2026-12-28",
+        "period": "115000314",
+        "date": "2026-12-29",
         "numbers": [
-          4,
           10,
-          22,
-          24,
-          38
+          11,
+          14,
+          16,
+          27
         ]
       },
-      "source_sha256": "cd9978a9e54bf5508879e1d88ce77751485f206db2cad1947aa646a6ebf5f844",
-      "stats_sha256": "2f3e02980aef69045381b1e4ffbb8a6b8eb7b135b0cae5266a0bdde6d87492a7",
+      "source_sha256": "c319f37b1d70bbd72f57844ba95555a6374a6a48a9f209e01af7d371d2815f0e",
+      "stats_sha256": "a73b818d1cc848295dcf48a1e004d1e8ca888073a80c12c7c45ff975a2da0d92",
       "path": "stats/daily539-stats.json"
     },
     "lotto649": {
-      "count": 2199,
+      "count": 2200,
       "last": {
-        "period": "115000117",
-        "date": "2026-12-25",
+        "period": "115000118",
+        "date": "2026-12-29",
         "numbers": [
-          7,
-          9,
-          13,
-          20,
-          32,
-          43
+          6,
+          11,
+          14,
+          37,
+          47,
+          48
         ],
-        "special": 37
+        "special": 4
       },
-      "source_sha256": "e3a912a18d6768f089ef82cfd7e0e1b0495cca7b2d3c90082aebd3270c06a8be",
-      "stats_sha256": "e427966ce104773deb52c9e865660a148e15a2568878a76082ad08a54c679e93",
+      "source_sha256": "4926cbba3e6d9d92362441b459558dc1c7adc744108f71ffe621267eb2492e5f",
+      "stats_sha256": "fdd7513d25342fc5a14d23c3770b8697d3a15cd1b4b789fc801d19cf7f6dfdc1",
       "path": "stats/lotto649-stats.json"
     },
     "superlotto638": {
