@@ -104,9 +104,24 @@ SOURCE_A={"daily539":"daily539","lotto649":"lotto649","superlotto638":"super638"
 SOURCE_B={"daily539":"539","lotto649":"big","superlotto638":"super"}
 
 def recover(game,old,today,due):
-    urls=[f"https://lotto.novice.tw/game/{SOURCE_A[game]}?y={today.year}",
-          f"https://top-lottery.com/history/{SOURCE_B[game]}"]
-    first,second=(load(game,u) for u in urls)
+    # Source A is partitioned by calendar year. Use the last stored draw
+    # for overlap and the due date for catch-up, not the runner's wall-clock year.
+    # January 1 before the first draw needs only the previous year's page.
+    if not old: raise ValueError("missing stored history")
+    last_date=max(date.fromisoformat(r["date"]) for r in old.values())
+    if last_date>today or due>today: raise ValueError("future recovery date")
+    end_year=max(last_date.year,due.year)
+    if end_year-last_date.year>3: raise ValueError("web recovery exceeds bounded year span")
+    urls=[f"https://lotto.novice.tw/game/{SOURCE_A[game]}?y={year}"
+          for year in range(last_date.year,end_year+1)]
+    urls.append(f"https://top-lottery.com/history/{SOURCE_B[game]}")
+    first={}
+    for url in urls[:-1]:
+        for period,row in load(game,url).items():
+            if period in first and first[period]!=row:
+                raise ValueError("conflicting period across Source A year pages")
+            first[period]=row
+    second=load(game,urls[-1])
     rows=consensus(game,first,second,old,today)
     merged=sorted([*old.values(),*rows],key=lambda r:r["period"])
     if date.fromisoformat(merged[-1]["date"])<due:
