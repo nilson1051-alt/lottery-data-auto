@@ -1,131 +1,139 @@
 {
   "schema_version": "2.6",
-  "checked_at_utc": "2026-12-31T02:53:07.573729+00:00",
-  "status": "success",
-  "months_requested": 2,
-  "failures": [],
-  "games": {
-    "daily539": {
-      "count": 6059,
-      "added": 1,
-      "overlap_verified": 14,
-      "months": [
-        "2026-11",
-        "2026-12"
-      ],
-      "first": {
-        "period": "096000001",
-        "date": "2007-01-01",
-        "numbers": [
-          9,
-          11,
-          27,
-          28,
-          38
-        ]
-      },
-      "last": {
-        "period": "115000315",
-        "date": "2026-12-30",
-        "numbers": [
-          12,
-          17,
-          21,
-          23,
-          26
-        ]
-      },
-      "sha256": "83d870ef8874784ca3b8bc8eca604958bcadcfd56009a789927e6a660e28e08e",
-      "expected_latest_minimum": "2026-12-30",
-      "sources": [
-        "https://lotto.novice.tw/game/daily539?y=2026",
-        "https://top-lottery.com/history/539"
-      ],
-      "verification": "dual public HTML"
-    },
-    "lotto649": {
-      "count": 2200,
-      "added": 0,
-      "overlap_verified": 15,
-      "months": [
-        "2026-11",
-        "2026-12"
-      ],
-      "first": {
-        "period": "096000001",
-        "date": "2007-01-02",
-        "numbers": [
-          13,
-          21,
-          23,
-          27,
-          31,
-          49
+  "checked_at_utc": "2027-01-01T02:58:35.024029+00:00",
+  "status": "failure",
+  "failures": [
+    "daily539: dual public HTML recovery: no recognized historical rows"
+  ],
+  "last_success": {
+    "schema_version": "2.6",
+    "checked_at_utc": "2026-12-31T02:53:07.573729+00:00",
+    "status": "success",
+    "months_requested": 2,
+    "failures": [],
+    "games": {
+      "daily539": {
+        "count": 6059,
+        "added": 1,
+        "overlap_verified": 14,
+        "months": [
+          "2026-11",
+          "2026-12"
         ],
-        "special": 19
-      },
-      "last": {
-        "period": "115000118",
-        "date": "2026-12-29",
-        "numbers": [
-          6,
-          11,
-          14,
-          37,
-          47,
-          48
+        "first": {
+          "period": "096000001",
+          "date": "2007-01-01",
+          "numbers": [
+            9,
+            11,
+            27,
+            28,
+            38
+          ]
+        },
+        "last": {
+          "period": "115000315",
+          "date": "2026-12-30",
+          "numbers": [
+            12,
+            17,
+            21,
+            23,
+            26
+          ]
+        },
+        "sha256": "83d870ef8874784ca3b8bc8eca604958bcadcfd56009a789927e6a660e28e08e",
+        "expected_latest_minimum": "2026-12-30",
+        "sources": [
+          "https://lotto.novice.tw/game/daily539?y=2026",
+          "https://top-lottery.com/history/539"
         ],
-        "special": 4
+        "verification": "dual public HTML"
       },
-      "sha256": "4926cbba3e6d9d92362441b459558dc1c7adc744108f71ffe621267eb2492e5f",
-      "expected_latest_minimum": "2026-12-29",
-      "sources": [
-        "https://lotto.novice.tw/game/lotto649?y=2026",
-        "https://top-lottery.com/history/big"
-      ],
-      "verification": "dual public HTML"
-    },
-    "superlotto638": {
-      "count": 1976,
-      "added": 0,
-      "overlap_verified": 15,
-      "months": [
-        "2026-11",
-        "2026-12"
-      ],
-      "first": {
-        "period": "097000001",
-        "date": "2008-01-24",
-        "first_zone": [
-          3,
-          4,
-          16,
-          18,
-          36,
-          37
+      "lotto649": {
+        "count": 2200,
+        "added": 0,
+        "overlap_verified": 15,
+        "months": [
+          "2026-11",
+          "2026-12"
         ],
-        "second_zone": 2
-      },
-      "last": {
-        "period": "115000104",
-        "date": "2026-12-28",
-        "first_zone": [
-          6,
-          16,
-          19,
-          23,
-          28,
-          36
+        "first": {
+          "period": "096000001",
+          "date": "2007-01-02",
+          "numbers": [
+            13,
+            21,
+            23,
+            27,
+            31,
+            49
+          ],
+          "special": 19
+        },
+        "last": {
+          "period": "115000118",
+          "date": "2026-12-29",
+          "numbers": [
+            6,
+            11,
+            14,
+            37,
+            47,
+            48
+          ],
+          "special": 4
+        },
+        "sha256": "4926cbba3e6d9d92362441b459558dc1c7adc744108f71ffe621267eb2492e5f",
+        "expected_latest_minimum": "2026-12-29",
+        "sources": [
+          "https://lotto.novice.tw/game/lotto649?y=2026",
+          "https://top-lottery.com/history/big"
         ],
-        "second_zone": 5
+        "verification": "dual public HTML"
       },
-      "sha256": "63562bff423772421b8ccbb0b76c6632ecdb7389ee6fc54e81162d9128688c6e",
-      "expected_latest_minimum": "2026-12-28",
-      "sources": [
-        "https://lotto.novice.tw/game/super638?y=2026",
-        "https://top-lottery.com/history/super"
-      ],
-      "verification": "dual public HTML"
+      "superlotto638": {
+        "count": 1976,
+        "added": 0,
+        "overlap_verified": 15,
+        "months": [
+          "2026-11",
+          "2026-12"
+        ],
+        "first": {
+          "period": "097000001",
+          "date": "2008-01-24",
+          "first_zone": [
+            3,
+            4,
+            16,
+            18,
+            36,
+            37
+          ],
+          "second_zone": 2
+        },
+        "last": {
+          "period": "115000104",
+          "date": "2026-12-28",
+          "first_zone": [
+            6,
+            16,
+            19,
+            23,
+            28,
+            36
+          ],
+          "second_zone": 5
+        },
+        "sha256": "63562bff423772421b8ccbb0b76c6632ecdb7389ee6fc54e81162d9128688c6e",
+        "expected_latest_minimum": "2026-12-28",
+        "sources": [
+          "https://lotto.novice.tw/game/super638?y=2026",
+          "https://top-lottery.com/history/super"
+        ],
+        "verification": "dual public HTML"
+      }
     }
   }
 }
