@@ -1,24 +1,24 @@
 {
   "schema_version": "2.6",
   "status": "success",
-  "calculated_at_utc": "2026-12-31T02:53:07.636824+00:00",
-  "sync_checked_at_utc": "2026-12-31T02:53:07.573729+00:00",
+  "calculated_at_utc": "2027-01-01T05:07:49.189073+00:00",
+  "sync_checked_at_utc": "2027-01-01T05:07:48.782554+00:00",
   "games": {
     "daily539": {
-      "count": 6059,
+      "count": 6060,
       "last": {
-        "period": "115000315",
-        "date": "2026-12-30",
+        "period": "115000316",
+        "date": "2026-12-31",
         "numbers": [
-          12,
-          17,
-          21,
-          23,
-          26
+          13,
+          14,
+          20,
+          30,
+          36
         ]
       },
-      "source_sha256": "83d870ef8874784ca3b8bc8eca604958bcadcfd56009a789927e6a660e28e08e",
-      "stats_sha256": "2f173ada04d7673ef5a5cce3fe5e27e6539de7b6ff78d725a222a6c673bb7054",
+      "source_sha256": "3b1a051f630bce0a1c8cc8e209ec441b22d919159a9e962ed282a939c44cc0b3",
+      "stats_sha256": "ad85c1bf9bf6db088494f98ff2da73ec6e2dba82f4f5cd92076277fd9e0d3745",
       "path": "stats/daily539-stats.json"
     },
     "lotto649": {
@@ -41,22 +41,22 @@
       "path": "stats/lotto649-stats.json"
     },
     "superlotto638": {
-      "count": 1976,
+      "count": 1977,
       "last": {
-        "period": "115000104",
-        "date": "2026-12-28",
+        "period": "115000105",
+        "date": "2026-12-31",
         "first_zone": [
-          6,
-          16,
-          19,
-          23,
-          28,
-          36
+          2,
+          21,
+          30,
+          32,
+          33,
+          34
         ],
-        "second_zone": 5
+        "second_zone": 8
       },
-      "source_sha256": "63562bff423772421b8ccbb0b76c6632ecdb7389ee6fc54e81162d9128688c6e",
-      "stats_sha256": "5feaf02e03ecc022a2d849ed0e3cb824401a55089600039520e23eea102e77f9",
+      "source_sha256": "8e366bf58dd70849993a4ac8e0de97cd2b6afccf9d96899a903e09dc2cb180d3",
+      "stats_sha256": "14b3782196b97508a55f9e29398fa7caae8ad601e76f909febcb8e10525ff423",
       "path": "stats/superlotto638-stats.json"
     }
   }
